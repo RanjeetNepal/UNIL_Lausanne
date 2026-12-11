@@ -28,8 +28,23 @@ def load_data():
     return interactions, items, predictions
 
 
+def clean_text(value, default):
+    """Return the text, or a readable default when the value is missing (NaN)."""
+    if value is None or pd.isna(value) or str(value).strip() == '':
+        return default
+    return str(value)
+
+
+def explain(book_id, times_borrowed):
+    """Short sentence explaining why a book is recommended."""
+    if book_id in times_borrowed:
+        count = times_borrowed[book_id]
+        return f'You borrowed it {count} time(s) before, and recent repeat loans score high.'
+    return 'Similar to books you borrowed: other readers of your books also borrowed it.'
+
+
 interactions, items, predictions = load_data()
-page = st.sidebar.radio('Menu', ['Recommend books', 'Compare models', 'Explore the data'])
+page =st.sidebar.radio('Menu', ['Recommend books', 'Compare models', 'Explore the data'])
 
 if page == 'Recommend books':
     st.header('Recommendations for a reader')
@@ -51,18 +66,23 @@ if page == 'Recommend books':
     st.info('Model: item-item CF, 200 neighbors, repeat boost 1.2. '
             'Previously borrowed books are allowed in the recommendations.')
 
+    # How many times this user borrowed each book (used for the explanation)
+    times_borrowed = history.value_counts().to_dict()
+
     recommendation_rows = []
     for rank, book_id in enumerate(book_ids, 1):
         metadata = books.loc[book_id] if book_id in books.index else None
-        title = str(metadata.get('Title', 'Unknown title')) if metadata is not None else 'Unknown title'
-        author = str(metadata.get('Author', 'Unknown author')) if metadata is not None else 'Unknown author'
-        subjects = str(metadata.get('Subjects', '')) if metadata is not None else ''
+        title = clean_text(metadata.get('Title') if metadata is not None else None, 'Unknown title')
+        author = clean_text(metadata.get('Author') if metadata is not None else None, 'Unknown author')
+        subjects = clean_text(metadata.get('Subjects') if metadata is not None else None, 'No subjects listed')
         recommendation_rows.append({
             'Rank': rank, 'Book ID': book_id, 'Title': title,
             'Author': author, 'Subjects': subjects,
-            'Previously borrowed': 'Yes' if book_id in borrowed else 'No'
+            'Previously borrowed': 'Yes' if book_id in borrowed else 'No',
+            'Why this book?': explain(book_id, times_borrowed)
         })
     st.dataframe(pd.DataFrame(recommendation_rows), hide_index=True, use_container_width=True)
+    st.caption('No cover images: the course data has no cover links, and the app must work offline.')
 
     with st.expander('View the user’s borrowing history'):
         borrowed_table = (interactions.loc[interactions['u'] == user_id, ['i', 't']]
