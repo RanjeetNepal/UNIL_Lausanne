@@ -23,7 +23,7 @@ COVER_DIR = APP_DIR / "covers"
 FIGURE_DIR = ROOT / "reports" / "figures"
 
 st.set_page_config(
-    page_title="The Lazy Librarian | Discover Books",
+    page_title="UNIL Lausanne Library | Discover Books",
     page_icon="📚",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -56,7 +56,16 @@ h1 { font-size:2.45rem!important; }
 [data-testid="stRadio"] label { background:#fff; border:1px solid #dfe6ef; padding:8px 14px; border-radius:20px; }
 [data-testid="stRadio"] label:has(input:checked) { border-color:#dba348; background:#fff7e9; }
 .hero { background:linear-gradient(110deg,#192d49 0%,#243f60 75%,#345676 100%); border-radius:18px; padding:23px 27px 20px; color:#fff; margin:0 0 8px; position:relative; overflow:hidden; }
-.hero:after {content:'✦'; color:#efbd67; font-size:75px; opacity:.17; position:absolute; right:26px; top:3px; pointer-events:none; }
+.hero:after {
+    content: "📚";
+    font-size: 72px;
+    opacity: 1;
+    position: absolute;
+    right: 35px;
+    top: 25px;
+    z-index: 10;
+    pointer-events: none;
+}
 .hero .hero-eyebrow { display:block; color:#ffda79!important; font-size:14px!important; letter-spacing:.11em; font-weight:900; line-height:1.5; margin-bottom:8px; text-shadow:0 1px 3px #0004; }
 .hero h1 { color:#fff!important; font-size:1.95rem!important; margin:7px 0 6px!important; font-weight:800; line-height:1.13; }
 [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero p {
