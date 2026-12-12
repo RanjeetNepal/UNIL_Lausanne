@@ -4,6 +4,10 @@ Uses local data/items.csv, data/interactions_train.csv (or interactions.csv),
 and app/recommendations.csv. No network requests or model training.
 """
 
+## to rerun streamlit run the command below in terminaé
+## python -m streamlit run app/app.py
+
+
 import base64
 from html import escape
 from pathlib import Path
@@ -26,14 +30,15 @@ st.set_page_config(
 )
 
 st.markdown("""
+
+
 <style>
-:root { --navy:#172943; --gold:#dca445; --ink:#17243a; --muted:#69788c; --canvas:#f7f8fb; }
-.stApp { background:var(--canvas); color:var(--ink); }
-[data-testid="stSidebar"] { background:#172943; }
-[data-testid="stSidebar"] * { color:#ecf1f8; }
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#cdd9e9!important; }
-[data-testid="stSidebar"] [data-baseweb="select"] * { color:#1b2d48; }
-[data-testid="stSidebar"] [data-baseweb="select"] { background:white; border-radius:10px; }
+        :root { --navy:#172943; --gold:#dca445; --ink:#17243a; --muted:#69788c; --canvas:#f7f8fb; }
+    .stApp { background:var(--canvas); color:var(--ink); }
+    [data-testid="stSidebar"] { background:#172943; }
+    [data-testid="stSidebar"] * { color:#ecf1f8; }
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#cdd9e9!important; }
+
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] a { color:#e9bd6f; }
 .block-container { max-width:1390px; padding-top:3.2rem!important; padding-bottom:3rem; }
 #MainMenu {visibility:hidden;}
@@ -91,61 +96,67 @@ h1 { font-size:2.45rem!important; }
 
 
 
-/* Prominent, button-style navigation tabs */
-div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
-    display:flex!important;
-    align-items:stretch!important;
-    gap:12px!important;
-    flex-wrap:wrap!important;
-    border-bottom:0!important;
-    margin:18px 0 20px!important;
-}
-div[data-testid="stTabs"] button[role="tab"],
-div[data-testid="stTabs"] button[data-baseweb="tab"] {
-    display:flex!important;
-    align-items:center!important;
-    justify-content:center!important;
-    background:#ffffff!important;
-    color:#193450!important;
-    border:2px solid #ccd8e6!important;
-    border-radius:14px!important;
-    padding:15px 22px!important;
-    min-height:62px!important;
-    box-shadow:0 4px 12px #1a32520b!important;
-    font-weight:800!important;
-    transition:background .15s ease,transform .15s ease;
-}
-div[data-testid="stTabs"] button[role="tab"] p,
-div[data-testid="stTabs"] button[role="tab"] span,
-div[data-testid="stTabs"] button[data-baseweb="tab"] p {
-    color:inherit!important;
-    font-size:18px!important;
-    font-weight:800!important;
-}
-div[data-testid="stTabs"] button[role="tab"]:hover,
-div[data-testid="stTabs"] button[data-baseweb="tab"]:hover {
-    background:#fff3da!important;
-    border-color:#dca445!important;
-    color:#8d5811!important;
-}
-div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
-div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
-    background:#193450!important;
-    border-color:#193450!important;
-    color:#ffffff!important;
-    box-shadow:0 5px 14px #19345030!important;
-}
-div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
-div[data-testid="stTabs"] [data-baseweb="tab-border"] {
-    display:none!important;
-}
-@media(max-width:850px) {
-    div[data-testid="stTabs"] button[role="tab"] {
-        min-height:52px!important;
-        padding:10px 14px!important;
+    /* Reader ID and model dropdown */
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background-color: #0e1522 !important;
+        border: 1px solid #526784 !important;
+        border-radius: 10px !important;
     }
-    div[data-testid="stTabs"] button[role="tab"] p {font-size:15px!important;}
-}
+
+    /* Selected value and text being typed */
+    [data-testid="stSidebar"] [data-baseweb="select"] input,
+    [data-testid="stSidebar"] [data-baseweb="select"] input::placeholder,
+    [data-testid="stSidebar"] [data-baseweb="select"] span {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    /* Dropdown arrow */
+    [data-testid="stSidebar"] [data-baseweb="select"] svg {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+    }
+
+    /* Highlight selected dropdown */
+    [data-testid="stSidebar"] [data-baseweb="select"]:focus-within > div {
+        border-color: #e7ad49 !important;
+    }
+
+    /* Navigation: four equal-width buttons */
+    [data-testid="stMain"] div[data-testid="stButton"] button[kind="secondary"] {
+        background-color: #DCEBFA !important;
+        border: 2px solid #B8D0E8 !important;
+        border-radius: 12px !important;
+        min-height: 56px !important;
+        color: #193450 !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stMain"] div[data-testid="stButton"] button[kind="secondary"] p {
+        color: #193450 !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stMain"] div[data-testid="stButton"] button[kind="primary"] {
+        background-color: #193450 !important;
+        border: 2px solid #193450 !important;
+        border-radius: 12px !important;
+        min-height: 56px !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stMain"] div[data-testid="stButton"] button[kind="primary"] p {
+        color: #FFFFFF !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stMain"] div[data-testid="stButton"] button[kind="secondary"]:hover {
+        background-color: #C4DDF5 !important;
+        border-color: #86B4DF !important;
+    }
 
 </style>
 """, unsafe_allow_html=True)
@@ -269,8 +280,8 @@ def book_grid(rows, history, borrowed_set):
 
 
 # Controls
-st.sidebar.markdown('<div class="sidebar-brand">📚 The Lazy Librarian</div>', unsafe_allow_html=True)
-st.sidebar.markdown('<div class="sidebar-sub">A personalized library, powered by reading history and similar books.</div>', unsafe_allow_html=True)
+st.sidebar.markdown('<div class="sidebar-brand">📚 UNIL Lausanne</div>', unsafe_allow_html=True)
+st.sidebar.markdown('<div class="sidebar-sub">We provide the top selection of 10 books for you.</div>', unsafe_allow_html=True)
 st.sidebar.divider()
 st.sidebar.markdown('<div class="sidebar-step">01 · CHOOSE A READER</div>', unsafe_allow_html=True)
 user_id = int(st.sidebar.selectbox("Reader ID", options=users, index=0, key="reader_choice", help="Type an ID to search among available readers."))
@@ -298,11 +309,33 @@ m2.metric("Different books read", f"{len(borrowed):,}")
 m3.metric("Books to borrow again", f"{repeats} / {len(selected)}")
 m4.metric("Last library visit", last_date.strftime("%d %b %Y") if pd.notna(last_date) else "Unknown")
 
-tab_recommendations, tab_history, tab_compare, tab_about = st.tabs([
-    "📚 For you", "🕘 Reading history", "⚖️ Compare models", "ℹ️ How it works"
-])
+# Navigation
+if "current_page" not in st.session_state:
+    st.session_state.current_page = "📚 For you"
 
-with tab_recommendations:
+navigation_pages = [
+    "📚 For you",
+    "🕘 Reading history",
+    "⚖️ Compare models",
+    "ℹ️ How it works"
+]
+
+nav_columns = st.columns(4, gap="small")
+for column, label in zip(nav_columns, navigation_pages):
+    with column:
+        active = st.session_state.current_page == label
+        if st.button(
+            label,
+            key=f"nav_{navigation_pages.index(label)}",
+            use_container_width=True,
+            type="primary" if active else "secondary"
+        ):
+            st.session_state.current_page = label
+            st.rerun()
+
+page = st.session_state.current_page
+
+if page == "📚 For you":
     st.markdown('<div class="section-title">Your recommended bookshelf</div>', unsafe_allow_html=True)
     st.markdown('<p class="section-note">Explore your top 10 recommendations. Filter familiar books or discover new titles.</p>', unsafe_allow_html=True)
     filter_col, search_col = st.columns([1.2, 2], gap="medium")
@@ -329,7 +362,7 @@ with tab_recommendations:
     with st.expander("What do the recommendation labels mean?"):
         st.write("**Borrow again:** A book already in this reader’s borrowing history. **Discover:** A book not previously borrowed by this reader. Explanations are generated from saved model reasons, not from an online AI service.")
 
-with tab_history:
+if page == "🕘 Reading history":
     st.markdown('<div class="section-title">Reading history</div>', unsafe_allow_html=True)
     st.caption("Actual borrowing records, newest first. Repeated entries indicate that the book was borrowed more than once.")
     table = history.merge(items[["item_id", "Title", "Author", "Subjects"]], on="item_id", how="left")
@@ -344,7 +377,7 @@ with tab_history:
             st.markdown("#### Borrowing activity over time")
             st.bar_chart(monthly)
 
-with tab_compare:
+if page == "⚖️ Compare models":
     st.markdown('<div class="section-title">Compare methods for this reader</div>', unsafe_allow_html=True)
     st.caption("Each method predicts its own list. This comparison uses the same reader and shows whether a book was borrowed before.")
     other_models = [m for m in models if m != model]
@@ -366,7 +399,7 @@ with tab_compare:
     else:
         st.info("There is only one model available in recommendations.csv.")
 
-with tab_about:
+if page == "ℹ️ How it works":
     st.markdown('<div class="section-title">How our recommendations work</div>', unsafe_allow_html=True)
     st.write("The app uses predictions calculated before launch. Selecting a reader or switching models does not retrain anything.")
     st.markdown("""
@@ -387,3 +420,4 @@ with tab_about:
         if image.is_file():
             st.image(str(image), caption=label, use_container_width=True)
     st.caption("All books, prediction lists, metadata and images are local files. No network calls are made when using the website.")
+
