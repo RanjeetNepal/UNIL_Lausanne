@@ -136,6 +136,18 @@ with tab_reco:
         if len(discover) > 0:
             st.markdown("#### ✨ Discover")
             show_book_grid(discover, user_history)
+        else:
+            # Very active readers: books they will probably borrow again fill the whole top-10.
+            # We still show the best NEW books from the two similarity models (outside the top-10).
+            st.markdown("#### ✨ Discover — more new books for you")
+            st.caption("This reader's top-10 is full of books they are likely to borrow again. "
+                       "Here are the best new books from our two similarity models (not part of the top-10).")
+            borrowed_ids = set(user_history["item_id"])
+            new_books = recommendations[(recommendations["user_id"] == user_id) &
+                                        (recommendations["model"].str.startswith(("Content", "Item-CF")))]
+            new_books = new_books.sort_values("rank")
+            new_books = new_books[~new_books["item_id"].isin(borrowed_ids)].drop_duplicates("item_id").head(5)
+            show_book_grid(new_books, user_history)
     else:
         show_book_grid(user_recommendations, user_history)
 

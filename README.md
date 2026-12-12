@@ -219,7 +219,7 @@ More examples can be explored on the website (tab "Compare models" shows the 5 m
 | _<GenAI assistant used, see below>_ | coding help, debugging, explanations, drafting | _<free / subscription>_ | no, but it saved time |
 | Pretrained models (BERT, Sentence-Transformers…) | **not used** | – | – |
 
-Covers were found for _151_ / 428 books (the books shown for the 15 demo profiles). Books without a cover (often academic or Swiss law books) show a placeholder.
+Books without a cover (often academic or Swiss law books) show a placeholder.
 
 ### Computational cost
 | Step | Time (laptop) | Memory |

@@ -31,10 +31,15 @@ interactions = pd.read_csv(os.path.join(DATA_FOLDER, "interactions.csv"))
 recommendations = pd.read_csv(os.path.join(APP_FOLDER, "recommendations.csv"))
 
 # ---------------------------------------------------------------------------
-# 1. Demo profiles: readers with 15 to 60 borrows, labelled with their most frequent subject
+# 1. Demo profiles, labelled with their most frequent subject:
+#    - 8 readers with fewer than 10 different books (their hybrid top-10 has "Discover" books)
+#    - 7 very active readers (15 to 60 borrows)
 # ---------------------------------------------------------------------------
 counts = interactions.groupby("u")["i"].count()
-candidates = counts[(counts >= 15) & (counts <= 60)].sample(N_DEMO_USERS, random_state=42)
+distinct = interactions.groupby("u")["i"].nunique()
+few_books = counts[(counts >= 6) & (distinct < 10)].sample(8, random_state=42)
+active = counts[(counts >= 15) & (counts <= 60)].sample(N_DEMO_USERS - 8, random_state=42)
+candidates = pd.concat([few_books, active])
 
 labels = []
 for user_id in candidates.index:
