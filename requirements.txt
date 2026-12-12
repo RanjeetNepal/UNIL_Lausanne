@@ -1,4 +1,8 @@
 numpy
 pandas
-scipy
-streamlit
+scikit-learn
+matplotlib
+seaborn
+jupyter
+streamlit>=1.50
+requests
