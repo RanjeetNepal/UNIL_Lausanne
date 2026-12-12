@@ -283,7 +283,7 @@ pip install -r requirements.txt
 
 ### 2. Start the website
 ```bash
-streamlit run app/app.py --server.headless true
+streamlit run app/app.py
 ```
 Then open http://localhost:8501. The pre-computed recommendations, demo profiles and covers are already in `app/`, so nothing else is needed.
 
