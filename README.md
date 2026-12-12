@@ -275,17 +275,13 @@ Everything runs **fully offline** once the repository is cloned.
 ### 1. Install
 Requires Python 3.10 or newer.
 ```bash
-git clone <repository URL>
 cd UNIL_Lausanne
 python -m venv .venv
 .venv\Scripts\activate            # Mac / Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Data
-Put the three competition files in `data/` with these names: `interactions.csv`, `items.csv`, `sample_submission.csv`.
-
-### 3. Start the website
+### 2. Start the website
 ```bash
 streamlit run app/app.py --server.headless true
 ```
@@ -297,13 +293,13 @@ In the website:
 - tab **Recommendations**: top-10 with cover, title, author and an explanation; for the hybrid model, split into "Borrow again" and "Discover";
 - tabs **Reading history**, **Compare models** (5 models side by side) and **About the models**.
 
-### 4. (Optional) Reproduce the results
+### 3. (Optional) Reproduce the results
 ```bash
 jupyter notebook
 ```
 Run `notebooks/01_first_tests.ipynb`, then `notebooks/02_hybrid_model.ipynb` (*Restart & Run All*, ~15 min, ~4.5 GB of memory). Notebook 02 regenerates `submissions/hybrid.csv` and `app/recommendations.csv`.
 
-### 5. (Optional) Download the covers again — needs internet
+### 4. (Optional) Download the covers again — needs internet
 ```bash
 set GOOGLE_BOOKS_KEY=<your free Google Books API key>     # Mac / Linux: export GOOGLE_BOOKS_KEY=...
 python app/prepare_app.py

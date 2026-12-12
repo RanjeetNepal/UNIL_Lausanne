@@ -1,6 +1,3 @@
-# The competition dataset must not be shared publicly:
-# each team member downloads it from Kaggle into data/
-data/*.csv
 
 # Python / Jupyter
 __pycache__/
