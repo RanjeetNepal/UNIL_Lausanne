@@ -1,5 +1,24 @@
-
-# Python / Jupyter
+# Python
 __pycache__/
-.ipynb_checkpoints/
+*.pyc
+*.pyo
+
+# Virtual environments
 .venv/
+.venv_fixed/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Course datasets
+data/*.csv
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

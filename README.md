@@ -207,7 +207,6 @@ More examples can be explored on the website (tab "Compare models" shows the 5 m
 |---|---|---|
 | Training, tuning, evaluation, submission (notebooks 01-02) | locally, laptop | ❌ none |
 | Pre-computed recommendations for the website (`app/recommendations.csv`) | locally (notebook 02) | ❌ none |
-| Demo profiles (`app/demo_users.csv`) | locally (`prepare_app.py`) | ❌ none |
 | Book covers (`app/covers/`) | data preparation only (`prepare_app.py`) | ✅ Open Library covers API, then Google Books API |
 | Website (`app/app.py`) | locally | ❌ none — only reads local files |
 
@@ -234,7 +233,7 @@ Books without a cover (often academic or Swiss law books) show a placeholder.
 ### Scalability, deployability, sustainability
 - The **similarity matrices are dense** (n_books²): fine for 15,000 books, but a library with 1 million books would need sparse matrices and keeping only the top-k neighbours per book (as in our earlier sparse model in `experiments/`, which trains in ~3 s with little memory).
 - **Deployment**: the recommendations are pre-computed once (e.g. every night), so the website needs no computation and no model at request time.
-- **Sustainability**: no GPU, no paid API, no large pretrained model; the only external calls are a few hundred cover downloads, done once.
+- **Sustainability**: no GPU, no paid API, no large pretrained model; External API calls are limited to the optional book-cover preparation stage. Successfully downloaded covers are cached locally and reused, avoiding repeated downloads. No external services are required during model inference or Streamlit execution.
 - **Trade-off**: our earlier sparse model (0.16858) is much cheaper in memory; the final hybrid is more accurate (+2 %) thanks to the content signal. Combining the sparse implementation with the content signal would give the best of both.
 
 ---
@@ -285,13 +284,13 @@ pip install -r requirements.txt
 ```bash
 streamlit run app/app.py
 ```
-Then open http://localhost:8501. The pre-computed recommendations, demo profiles and covers are already in `app/`, so nothing else is needed.
+Then open http://localhost:8501. The application uses precomputed recommendations stored in app/recommendations.csv and locally saved covers in app/covers/. No additional preparation or internet connection is required to launch the website.
 
 In the website:
-- choose a **demo profile** or any **user ID** in the sidebar;
+- select a reader ID directly from the sidebar;
 - choose the **model** (baseline, History, Item-CF, Content or Hybrid);
 - tab **Recommendations**: top-10 with cover, title, author and an explanation; for the hybrid model, split into "Borrow again" and "Discover";
-- tabs **Reading history**, **Compare models** (5 models side by side) and **About the models**.
+- tabs **Reading history**, **Compare models** (selected model with other models) and **About the models**.
 
 ### 3. (Optional) Reproduce the results
 ```bash

@@ -37,6 +37,19 @@ class HistoryRecommender:
     books (between 0 and 1), so it only breaks ties between equal counts.
     """
 
+    """
+        Final recommendation model.
+
+        Combines three normalized scores:
+
+        1. History: predicts books a user may borrow again.
+        2. Item-CF: recommends books with similar borrowing patterns.
+        3. Content: recommends books with similar metadata.
+
+        Final score:
+            History + 0.05 * ItemCF + 0.10 * Content
+        """
+
     def fit(self, train_data, data):
         # Number of borrows of each (user, item) pair
         counts = train_data.groupby(["user_id", "item_id"])["timestamp"].count().reset_index()

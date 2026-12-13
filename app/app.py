@@ -30,80 +30,131 @@ st.set_page_config(
 )
 
 st.markdown("""
-
-
 <style>
-        :root { --navy:#172943; --gold:#dca445; --ink:#17243a; --muted:#69788c; --canvas:#f7f8fb; }
-    .stApp { background:var(--canvas); color:var(--ink); }
-    [data-testid="stSidebar"] { background:#172943; }
-    [data-testid="stSidebar"] * { color:#ecf1f8; }
-    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p { color:#cdd9e9!important; }
 
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] a { color:#e9bd6f; }
-.block-container { max-width:1390px; padding-top:3.2rem!important; padding-bottom:3rem; }
-#MainMenu {visibility:hidden;}
-[data-testid="stMain"] { color:#17243a; }
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] p { color:#354963; }
-[data-testid="stMain"] label p { color:#354963!important; }
-h1,h2,h3 { color:#182c48!important; letter-spacing:-.035em; }
-h1 { font-size:2.45rem!important; }
-[data-testid="stVerticalBlock"] { gap:.75rem; }
-[data-testid="stMetric"] { background:white; border:1px solid #e1e7ef; border-radius:16px; padding:15px 19px; box-shadow:0 4px 20px #1f334a0a; }
-[data-testid="stMetricLabel"] { color:#66758b; }
-[data-testid="stMetricValue"] { color:#182d49; font-size:1.6rem; }
-[data-testid="stDataFrame"] { border:1px solid #e2e7ee; border-radius:12px; overflow:hidden; }
-[data-testid="stRadio"] [role="radiogroup"] { gap:.6rem; }
-[data-testid="stRadio"] label { background:#fff; border:1px solid #dfe6ef; padding:8px 14px; border-radius:20px; }
-[data-testid="stRadio"] label:has(input:checked) { border-color:#dba348; background:#fff7e9; }
-.hero { background:linear-gradient(110deg,#192d49 0%,#243f60 75%,#345676 100%); border-radius:18px; padding:23px 27px 20px; color:#fff; margin:0 0 8px; position:relative; overflow:hidden; }
-.hero:after {
-    content: "📚";
-    font-size: 72px;
-    opacity: 1;
-    position: absolute;
-    right: 35px;
-    top: 25px;
-    z-index: 10;
-    pointer-events: none;
-}
-.hero .hero-eyebrow { display:block; color:#ffda79!important; font-size:14px!important; letter-spacing:.11em; font-weight:900; line-height:1.5; margin-bottom:8px; text-shadow:0 1px 3px #0004; }
-.hero h1 { color:#fff!important; font-size:1.95rem!important; margin:7px 0 6px!important; font-weight:800; line-height:1.13; }
-[data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero p {
-    color:#f5f7fc!important; font-size:15px!important; font-weight:500!important;
-    margin:0!important; max-width:960px; line-height:1.5!important;
-}
-.hero p strong { color:#ffdb8d!important; font-weight:800; }
-.section-title { font-size:22px; color:#1a304b; font-weight:800; letter-spacing:-.025em; margin:15px 0 4px; }
-.section-note {font-size:14px;color:#718095;margin:0 0 14px;}
-.catalog {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-top:10px;margin-bottom:25px;}
-.book-card {min-width:0;background:white;border:1px solid #e1e7ef;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px #243d580a;transition:transform .18s ease,box-shadow .18s ease;}
-.book-card:hover {transform:translateY(-3px);box-shadow:0 14px 30px #243d581c;}
-.book-cover {height:184px;margin:11px 11px 0;border-radius:10px;background:linear-gradient(145deg,#e1e9ef,#c5d3e0);display:flex;justify-content:center;align-items:center;overflow:hidden;}
-.book-cover img {width:100%;height:100%;object-fit:contain;}
-.cover-art {height:100%;width:100%;background:linear-gradient(145deg,#1d3a58,#385875);color:#f5d495;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
-.cover-art .glyph {font-size:43px;}
-.cover-art .bookid {font-size:11px;letter-spacing:.12em;opacity:.7;}
-.book-info {padding:12px 13px 14px;}
-.card-topline {display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:9px;}
-.card-rank {font-size:11px;color:#b27625;letter-spacing:.1em;font-weight:800;}
-.card-tag {font-size:10px;color:#2f5c82;background:#e6f0f9;padding:4px 8px;border-radius:20px;font-weight:750;white-space:nowrap;}
-.card-tag.repeat {background:#fdf0d8;color:#9a6319;}
-.card-title {font-size:14px;line-height:1.38;font-weight:800;color:#1a304b;min-height:57px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
-.card-author {font-size:12px;color:#69788c;min-height:31px;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
-.card-reason {border-top:1px solid #edf0f4;margin-top:10px;padding-top:9px;font-size:11px;color:#677993;line-height:1.4;min-height:37px;}
-.empty-state {background:#fff;border:1px dashed #bdcbda;border-radius:16px;padding:34px;text-align:center;color:#62748d;}
-.callout {background:#fff9ef;border:1px solid #f0d5a4;border-radius:12px;padding:13px 17px;color:#74541f;font-size:13px;margin:10px 0 20px;}
-.sidebar-brand {font-size:23px;font-weight:850;letter-spacing:-.035em;color:#fff;margin:12px 0 8px;}
-.sidebar-sub {font-size:13px;line-height:1.55;color:#c5d1e0;margin-bottom:18px;}
-.sidebar-step {font-size:10px;color:#e6b85f;letter-spacing:.13em;font-weight:800;margin-top:12px;margin-bottom:6px;}
-.sidebar-foot {background:#243a58;border:1px solid #385272;border-radius:12px;padding:14px;color:#cbd9eb;font-size:12px;line-height:1.6;margin-top:18px;}
-.compare-panel {background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:16px;margin:9px 0 16px;}
-.small-kpi {font-size:11px;color:#c5d4e6;background:#294360;border:1px solid #3c5675;border-radius:30px;display:inline-block;padding:6px 12px;margin-top:14px;}
-@media(max-width:1350px){.catalog{grid-template-columns:repeat(4,minmax(0,1fr));}}
-@media(max-width:980px){.catalog{grid-template-columns:repeat(3,minmax(0,1fr));}.book-cover{height:175px;}}
-@media(max-width:670px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.hero{padding:16px 18px}.hero h1{font-size:1.55rem!important}.book-cover{height:145px}.block-container{padding-left:.8rem;padding-right:.8rem;}[data-testid="stTabs"] button[data-baseweb="tab"] {padding:10px 9px!important;min-height:49px;}[data-testid="stTabs"] button[data-baseweb="tab"] p{font-size:.87rem!important;}}
+    /* ============================================================
+       1. COLOR PALETTE & GLOBAL STYLING
+       ============================================================ */
+
+    :root {
+        --navy: #172943;
+        --gold: #dca445;
+        --ink: #17243a;
+        --muted: #69788c;
+        --canvas: #f7f8fb;
+    }
+
+    .stApp {
+        background: var(--canvas);
+        color: var(--ink);
+    }
+
+    .block-container {
+        max-width: 1390px;
+        padding-top: 3.2rem !important;
+        padding-bottom: 3rem;
+    }
+
+    #MainMenu {
+        visibility: hidden;
+    }
+
+    [data-testid="stMain"] {
+        color: #17243a;
+    }
+
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] p {
+        color: #354963;
+    }
+
+    [data-testid="stMain"] label p {
+        color: #354963 !important;
+    }
+
+    h1, h2, h3 {
+        color: #182c48 !important;
+        letter-spacing: -.035em;
+    }
+
+    h1 {
+        font-size: 2.45rem !important;
+    }
+
+    [data-testid="stVerticalBlock"] {
+        gap: .75rem;
+    }
 
 
+    /* ============================================================
+       2. SIDEBAR
+       ============================================================ */
+
+    [data-testid="stSidebar"] {
+        background: #172943;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #ecf1f8;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+        color: #cdd9e9 !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] a {
+        color: #e9bd6f;
+    }
+
+    .sidebar-brand {
+        font-size: 23px;
+        font-weight: 850;
+        letter-spacing: -.035em;
+        color: #fff;
+        margin: 12px 0 8px;
+    }
+
+    .sidebar-sub {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #c5d1e0;
+        margin-bottom: 18px;
+    }
+
+    .sidebar-step {
+        font-size: 10px;
+        color: #e6b85f;
+        letter-spacing: .13em;
+        font-weight: 800;
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+
+    .sidebar-foot {
+        background: #243a58;
+        border: 1px solid #385272;
+        border-radius: 12px;
+        padding: 14px;
+        color: #cbd9eb;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-top: 18px;
+    }
+
+    .small-kpi {
+        font-size: 11px;
+        color: #c5d4e6;
+        background: #294360;
+        border: 1px solid #3c5675;
+        border-radius: 30px;
+        display: inline-block;
+        padding: 6px 12px;
+        margin-top: 14px;
+    }
+
+
+    /* ============================================================
+       3. SIDEBAR DROPDOWNS (READER ID & MODEL)
+       ============================================================ */
 
     /* Reader ID and model dropdown */
     [data-testid="stSidebar"] [data-baseweb="select"] > div {
@@ -131,7 +182,107 @@ h1 { font-size:2.45rem!important; }
         border-color: #e7ad49 !important;
     }
 
-    /* Navigation: four equal-width buttons */
+
+    /* ============================================================
+       4. HERO BANNER
+       ============================================================ */
+
+    .hero {
+        background: linear-gradient(
+            110deg,
+            #192d49 0%,
+            #243f60 75%,
+            #345676 100%
+        );
+        border-radius: 18px;
+        padding: 23px 27px 20px;
+        color: #fff;
+        margin: 0 0 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Book icon on the right */
+    .hero:after {
+        content: "📚";
+        font-size: 72px;
+        opacity: 1;
+        position: absolute;
+        right: 35px;
+        top: 25px;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .hero .hero-eyebrow {
+        display: block;
+        color: #ffda79 !important;
+        font-size: 14px !important;
+        letter-spacing: .11em;
+        font-weight: 900;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        text-shadow: 0 1px 3px #0004;
+    }
+
+    .hero h1 {
+        color: #fff !important;
+        font-size: 1.95rem !important;
+        margin: 7px 0 6px !important;
+        font-weight: 800;
+        line-height: 1.13;
+    }
+
+    [data-testid="stMain"] [data-testid="stMarkdownContainer"] .hero p {
+        color: #f5f7fc !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        margin: 0 !important;
+        max-width: 960px;
+        line-height: 1.5 !important;
+    }
+
+    .hero p strong {
+        color: #ffdb8d !important;
+        font-weight: 800;
+    }
+
+
+    /* ============================================================
+       5. METRICS & DATA DISPLAY
+       ============================================================ */
+
+    [data-testid="stMetric"] {
+        background: white;
+        border: 1px solid #e1e7ef;
+        border-radius: 16px;
+        padding: 15px 19px;
+        box-shadow: 0 4px 20px #1f334a0a;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #66758b;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #182d49;
+        font-size: 1.6rem;
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid #e2e7ee;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+
+    /* ============================================================
+       6. NAVIGATION BUTTONS
+       ============================================================ */
+
+    /* Four equal-width navigation buttons */
+
+    /* Inactive buttons */
     [data-testid="stMain"] div[data-testid="stButton"] button[kind="secondary"] {
         background-color: #DCEBFA !important;
         border: 2px solid #B8D0E8 !important;
@@ -147,6 +298,7 @@ h1 { font-size:2.45rem!important; }
         font-weight: 700 !important;
     }
 
+    /* Active button */
     [data-testid="stMain"] div[data-testid="stButton"] button[kind="primary"] {
         background-color: #193450 !important;
         border: 2px solid #193450 !important;
@@ -162,9 +314,282 @@ h1 { font-size:2.45rem!important; }
         font-weight: 700 !important;
     }
 
+    /* Hover effect */
     [data-testid="stMain"] div[data-testid="stButton"] button[kind="secondary"]:hover {
         background-color: #C4DDF5 !important;
         border-color: #86B4DF !important;
+    }
+
+
+    /* ============================================================
+       7. RADIO BUTTONS
+       ============================================================ */
+
+    [data-testid="stRadio"] [role="radiogroup"] {
+        gap: .6rem;
+    }
+
+    [data-testid="stRadio"] label {
+        background: #fff;
+        border: 1px solid #dfe6ef;
+        padding: 8px 14px;
+        border-radius: 20px;
+    }
+
+    [data-testid="stRadio"] label:has(input:checked) {
+        border-color: #dba348;
+        background: #fff7e9;
+    }
+
+
+    /* ============================================================
+       8. SECTION HEADINGS & INFORMATION BOXES
+       ============================================================ */
+
+    .section-title {
+        font-size: 22px;
+        color: #1a304b;
+        font-weight: 800;
+        letter-spacing: -.025em;
+        margin: 15px 0 4px;
+    }
+
+    .section-note {
+        font-size: 14px;
+        color: #718095;
+        margin: 0 0 14px;
+    }
+
+    .empty-state {
+        background: #fff;
+        border: 1px dashed #bdcbda;
+        border-radius: 16px;
+        padding: 34px;
+        text-align: center;
+        color: #62748d;
+    }
+
+    .callout {
+        background: #fff9ef;
+        border: 1px solid #f0d5a4;
+        border-radius: 12px;
+        padding: 13px 17px;
+        color: #74541f;
+        font-size: 13px;
+        margin: 10px 0 20px;
+    }
+
+    .compare-panel {
+        background: #fff;
+        border: 1px solid #e2e7ef;
+        border-radius: 14px;
+        padding: 16px;
+        margin: 9px 0 16px;
+    }
+
+
+    /* ============================================================
+       9. BOOK CATALOG GRID
+       ============================================================ */
+
+    .catalog {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 15px;
+        margin-top: 10px;
+        margin-bottom: 25px;
+    }
+
+
+    /* ============================================================
+       10. BOOK CARDS
+       ============================================================ */
+
+    .book-card {
+        min-width: 0;
+        background: white;
+        border: 1px solid #e1e7ef;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px #243d580a;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .book-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px #243d581c;
+    }
+
+    /* Book cover image container */
+    .book-cover {
+        height: 184px;
+        margin: 11px 11px 0;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #e1e9ef, #c5d3e0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .book-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Placeholder when the cover is unavailable */
+    .cover-art {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(145deg, #1d3a58, #385875);
+        color: #f5d495;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cover-art .glyph {
+        font-size: 43px;
+    }
+
+    .cover-art .bookid {
+        font-size: 11px;
+        letter-spacing: .12em;
+        opacity: .7;
+    }
+
+
+    /* ============================================================
+       11. BOOK INFORMATION & RECOMMENDATION DETAILS
+       ============================================================ */
+
+    .book-info {
+        padding: 12px 13px 14px;
+    }
+
+    .card-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        margin-bottom: 9px;
+    }
+
+    .card-rank {
+        font-size: 11px;
+        color: #b27625;
+        letter-spacing: .1em;
+        font-weight: 800;
+    }
+
+    .card-tag {
+        font-size: 10px;
+        color: #2f5c82;
+        background: #e6f0f9;
+        padding: 4px 8px;
+        border-radius: 20px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .card-tag.repeat {
+        background: #fdf0d8;
+        color: #9a6319;
+    }
+
+    .card-title {
+        font-size: 14px;
+        line-height: 1.38;
+        font-weight: 800;
+        color: #1a304b;
+        min-height: 57px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .card-author {
+        font-size: 12px;
+        color: #69788c;
+        min-height: 31px;
+        margin-top: 7px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .card-reason {
+        border-top: 1px solid #edf0f4;
+        margin-top: 10px;
+        padding-top: 9px;
+        font-size: 11px;
+        color: #677993;
+        line-height: 1.4;
+        min-height: 37px;
+    }
+
+
+    /* ============================================================
+       12. RESPONSIVE DESIGN
+       ============================================================ */
+
+    /* Medium screens */
+    @media (max-width: 1350px) {
+        .catalog {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    /* Tablets */
+    @media (max-width: 980px) {
+        .catalog {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .book-cover {
+            height: 175px;
+        }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 670px) {
+        .catalog {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .hero {
+            padding: 16px 18px;
+        }
+
+        .hero h1 {
+            font-size: 1.55rem !important;
+        }
+
+        .book-cover {
+            height: 145px;
+        }
+
+        .block-container {
+            padding-left: .8rem;
+            padding-right: .8rem;
+        }
+
+        [data-testid="stTabs"] button[data-baseweb="tab"] {
+            padding: 10px 9px !important;
+            min-height: 49px;
+        }
+
+        [data-testid="stTabs"] button[data-baseweb="tab"] p {
+            font-size: .87rem !important;
+        }
     }
 
 </style>
@@ -409,24 +834,59 @@ if page == "⚖️ Compare models":
         st.info("There is only one model available in recommendations.csv.")
 
 if page == "ℹ️ How it works":
-    st.markdown('<div class="section-title">How our recommendations work</div>', unsafe_allow_html=True)
-    st.write("The app uses predictions calculated before launch. Selecting a reader or switching models does not retrain anything.")
+
+    st.markdown(
+        '<div class="section-title">How our recommendations work</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "The app uses predictions calculated before launch. "
+        "Selecting a reader or switching models does not retrain anything."
+    )
+
+    # ---------------------------------------------------------
+    # Recommendation methods
+    # ---------------------------------------------------------
+
     st.markdown("""
-    | Method | How it recommends books |
-    |---|---|
-    | History | Uses previous borrowings and recency to predict reborrowing |
-    | Item-item CF | Recommends books borrowed by readers with similar book choices |
-    | TF-IDF Content | Finds similar books based on titles, authors, subjects and publishers |
-    | Final hybrid | Combines history with item-item CF and TF-IDF similarity |
-    """)
-    st.info("Final hybrid: normalized History + 0.05 × Item-CF + 0.10 × Content. Historical Kaggle MAP@10: 0.17207.")
+| Method | How it recommends books |
+|---|---|
+| History | Uses previous borrowings and recency to predict reborrowing |
+| Item-item CF | Recommends books borrowed by readers with similar book choices |
+| TF-IDF Content | Finds similar books based on titles, authors, subjects and publishers |
+| Final hybrid | Combines history with item-item CF and TF-IDF similarity |
+""")
+
+    st.info(
+        "Final hybrid: normalized History + 0.05 × Item-CF + 0.10 × Content. "
+        "Historical Kaggle MAP@10: 0.17207."
+    )
+
+    # ---------------------------------------------------------
+    # Experimental evidence
+    # ---------------------------------------------------------
+
     st.markdown("#### Experimental evidence")
+
     for figure, label in [
         ("model_comparison.png", "Local validation results"),
         ("hybrid_weights.png", "Tuning the final hybrid weights"),
     ]:
         image = FIGURE_DIR / figure
-        if image.is_file():
-            st.image(str(image), caption=label, use_container_width=True)
-    st.caption("All books, prediction lists, metadata and images are local files. No network calls are made when using the website.")
 
+        if image.is_file():
+            st.image(
+                str(image),
+                caption=label,
+                use_container_width=True
+            )
+
+    # ---------------------------------------------------------
+    # Offline execution information
+    # ---------------------------------------------------------
+
+    st.caption(
+        "All books, prediction lists, metadata and images are local files. "
+        "No network calls are made when using the website."
+    )
