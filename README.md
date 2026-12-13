@@ -7,7 +7,7 @@ An AI librarian that predicts the **next 10 books** each reader of a university 
 | **Final Kaggle score (MAP@10)** | **0.17207** (baseline: 0.15283, **+12.6 %**) |
 | **Final model** | Hybrid of three item-to-item recommenders: re-borrowing + collaborative similarity + content similarity (TF-IDF) |
 | **Website** | Streamlit, fully offline: `streamlit run app/app.py` |
-| **Video** | _<link to the unlisted YouTube video>_ |
+| **Video** | _<[link to the unlisted YouTube video](https://youtu.be/SozMS3MWwjc)>_ |
 | **Team** | _Edon Fazliu_, _Ranjeet Sapkota_, _Emilie Thiên-Thao Pham_ |
 
 ---
